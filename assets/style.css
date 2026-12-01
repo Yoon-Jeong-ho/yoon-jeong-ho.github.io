@@ -178,7 +178,8 @@ main { min-width: 0; grid-column: 2; }
   .profile-image { width: 84px; height: 112px; }
   .topic-segments span { padding-inline: 9px; }
 }
-@media (max-width: 350px) {
+@media (max-width: 365px) {
+  .nav { column-gap: 2px; }
   .nav a[href="#top"] { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
