@@ -5,6 +5,7 @@ const sections = navLinks
 
 const researchTools = document.querySelector(".research-tools");
 const topicInputs = [...document.querySelectorAll('input[name="research-topic"]')];
+const leadOnly = document.getElementById("lead-only");
 const papers = [...document.querySelectorAll(".publication")];
 const years = [...document.querySelectorAll(".publication-year")];
 const publicationSections = ["publications", "preprints"].map((id) => document.getElementById(id));
@@ -13,9 +14,13 @@ const topicContext = document.querySelector(".topic-context");
 const topicName = document.querySelector(".active-topic-name");
 const resetTopic = document.querySelector(".reset-topic");
 
-const filterPapers = (topic) => {
+const selectedTopic = () => topicInputs.find((input) => input.checked)?.value || "all";
+
+const filterPapers = (topic, lead = leadOnly.checked) => {
+  leadOnly.checked = lead;
   papers.forEach((paper) => {
-    paper.hidden = topic !== "all" && !(paper.dataset.topics || "").split(" ").includes(topic);
+    const inTopic = topic === "all" || (paper.dataset.topics || "").split(" ").includes(topic);
+    paper.hidden = !inTopic || (lead && paper.getAttribute("data-lead-author") === null);
   });
   years.forEach((year) => {
     year.hidden = ![...year.querySelectorAll(".publication")].some((paper) => !paper.hidden);
@@ -28,8 +33,11 @@ const filterPapers = (topic) => {
   topicInputs.forEach((input) => { input.checked = input.value === topic; });
   const label = (count, noun) => `${count} ${noun}${count === 1 ? "" : "s"}`;
   result.textContent = `${counts[0] + counts[1]} works: ${label(counts[0], "publication")} + ${label(counts[1], "preprint")}`;
-  topicContext.hidden = topic === "all";
-  topicName.textContent = topicInputs.find((input) => input.checked).parentElement.textContent.trim();
+  topicContext.hidden = topic === "all" && !lead;
+  const topicLabel = topicInputs.find((input) => input.checked).parentElement.textContent.trim();
+  topicName.textContent = lead
+    ? [topic !== "all" && topicLabel, "First or co-first author"].filter(Boolean).join(" / ")
+    : topicLabel;
 };
 
 const updateActiveNav = () => {
@@ -68,7 +76,11 @@ window.addEventListener(
 updateActiveNav();
 window.addEventListener("resize", updateActiveNav);
 
-if (researchTools && result && publicationSections.every(Boolean)) {
+if (researchTools && result && leadOnly && publicationSections.every(Boolean)) {
+  leadOnly.addEventListener("change", () => {
+    filterPapers(selectedTopic());
+    updateActiveNav();
+  });
   topicInputs.forEach((input) => {
     input.addEventListener("change", () => {
       if (input.checked) {
@@ -87,7 +99,7 @@ if (researchTools && result && publicationSections.every(Boolean)) {
     const target = document.getElementById(id);
     const paper = target?.closest(".publication");
     if (paper?.hidden) {
-      filterPapers("all");
+      filterPapers("all", false);
       paper.scrollIntoView({ block: "start" });
     }
     updateActiveNav();
@@ -101,12 +113,11 @@ if (researchTools && result && publicationSections.every(Boolean)) {
   });
   window.addEventListener("hashchange", revealLinkedPaper);
   window.addEventListener("pageshow", () => {
-    const selected = topicInputs.find((input) => input.checked)?.value || "all";
-    filterPapers(selected);
+    filterPapers(selectedTopic());
     updateActiveNav();
   });
   resetTopic.addEventListener("click", () => {
-    filterPapers("all");
+    filterPapers("all", false);
     document.getElementById("preprints-title").focus({ preventScroll: true });
     document.getElementById("preprints").scrollIntoView({ block: "start" });
     updateActiveNav();

@@ -8,7 +8,7 @@
     <title>Jeongho Yoon (&#50980;&#51221;&#54840;) | NLP &amp; AI Researcher</title>
     <meta
       name="description"
-      content="Jeongho Yoon (&#50980;&#51221;&#54840;) is an integrated M.S./Ph.D. student at Korea University. Research in language models, efficient reasoning, retrieval, and agent evaluation."
+      content="Jeongho Yoon (&#50980;&#51221;&#54840;) studies language models at Korea University, with research on efficient reasoning, private inference, multilingual retrieval, and agent evaluation."
     >
     <link rel="canonical" href="https://yoon-jeong-ho.github.io/">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -25,13 +25,13 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' https://gc.zgo.at; connect-src 'self' https://yoon-jeong-ho.goatcounter.com; img-src 'self' data: https://yoon-jeong-ho.goatcounter.com; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
     >
-    <link rel="stylesheet" href="assets/style.css?v=20261029e">
+    <link rel="stylesheet" href="assets/style.css?v=20261201">
     <script
       data-goatcounter="https://yoon-jeong-ho.goatcounter.com/count"
       async
       src="https://gc.zgo.at/count.js"
     ></script>
-    <script src="assets/site.js?v=20261029e" defer></script>
+    <script src="assets/site.js?v=20261201" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
@@ -67,23 +67,19 @@
     <main id="content" tabindex="-1">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow">NLP &amp; AI research</p>
-          <h2 id="hero-title">Language models</h2>
-          <p class="intro">
-            I work with <a href="https://scholar.google.com/citations?user=HMTkz7oAAAAJ&amp;hl=en">Prof. Heuiseok Lim</a>
-            at the <a href="https://nlp.korea.ac.kr/">NLP &amp; AI Lab</a>.
-            My research spans private inference, multilingual retrieval, and agent evaluation.
-          </p>
+          <p class="eyebrow">Language model research</p>
+          <h2 id="hero-title">When is more reasoning worth the compute?</h2>
           <p class="intro" id="research">
-            I am interested in making <a href="#funnel-of-thoughts">model reasoning more efficient</a>:
-            using less computation while preserving answer quality, and extending this work to
-            <a href="#multimodal-private-inference">multimodal models</a>.
+            I study language models with <a href="https://scholar.google.com/citations?user=HMTkz7oAAAAJ&amp;hl=en">Prof. Heuiseok Lim</a>
+            at Korea University's <a href="https://nlp.korea.ac.kr/">NLP &amp; AI Lab</a>.
+            I want to understand when a model can <a href="#funnel-of-thoughts">stop reasoning early</a>
+            and still give a good answer, and how that changes when it sees
+            <a href="#multimodal-private-inference">images as well as text</a>.
           </p>
           <p class="availability">
-            Open to research internships and collaborations.
+            I'm open to research internships and collaborations. <a href="mailto:aa007878@korea.ac.kr">Email me</a>.
           </p>
-          <div class="hero-links" aria-label="Public profiles">
-            <a href="mailto:aa007878@korea.ac.kr">Email</a>
+          <div class="hero-links" role="group" aria-label="Public profiles">
             <a href="https://scholar.google.com/citations?user=nRoZ314AAAAJ&amp;hl=en">Google Scholar</a>
             <a href="https://github.com/Yoon-Jeong-ho">GitHub</a>
             <a href="https://huggingface.co/yoonLM">Hugging Face</a>
@@ -91,6 +87,26 @@
             <a href="https://openreview.net/profile?id=~Jeongho_Yoon1">OpenReview</a>
             <a href="https://yoonschallenge.tistory.com/">Blog (Korean)</a>
           </div>
+        </div>
+        <div class="selected-work" aria-labelledby="selected-work-title" role="group">
+          <h3 id="selected-work-title">Selected work</h3>
+          <ul class="work-strip">
+            <li>
+              <h4><a href="#ppft">PPFT</a></h4>
+              <p>LLM inference without raw prompts</p>
+              <a href="https://underline.io/lecture/149964-towards-privacy-preserving-large-language-model-text-free-inference-through-alignment-and-adaptation" aria-label="Poster presentation for PPFT">Poster presentation</a>
+            </li>
+            <li>
+              <h4><a href="#langsae">LangSAE Editing</a></h4>
+              <p>Editing multilingual embeddings</p>
+              <a href="https://github.com/junkim100/LangSAE-Editing" aria-label="Browse code for LangSAE Editing">Browse code</a>
+            </li>
+            <li>
+              <h4><a href="#agenthop">AgentHop</a></h4>
+              <p>Tracing evidence across papers</p>
+              <a href="https://huggingface.co/datasets/nlpai-lab/agenthop" aria-label="Explore dataset for AgentHop">Explore dataset</a>
+            </li>
+          </ul>
         </div>
       </section>
 
@@ -111,7 +127,10 @@
               <label><input type="radio" name="research-topic" value="evaluation"><span>Evaluation &amp; Reliability</span></label>
             </div>
           </fieldset>
-          <p class="research-result" role="status" aria-live="polite" aria-atomic="true"></p>
+          <div class="filter-footer">
+            <label class="authorship-filter"><input id="lead-only" type="checkbox">First or co-first author only</label>
+            <p class="research-result" role="status" aria-live="polite" aria-atomic="true"></p>
+          </div>
         </div>
 
         <div class="publication-year">
@@ -142,7 +161,7 @@
               </div>
             </article>
 
-            <article class="publication featured" id="ppft" data-topics="privacy" aria-labelledby="ppft-title">
+            <article class="publication featured" id="ppft" data-topics="privacy" data-lead-author aria-labelledby="ppft-title">
               <div class="publication-meta">
                 <span class="tag">ACL 2026 Long Paper</span>
                 <span class="tag neutral">Poster</span>
@@ -162,11 +181,12 @@
               <div class="paper-actions">
                 <a href="https://aclanthology.org/2026.acl-long.1191/" aria-label="Paper for PPFT">Paper</a>
                 <a href="https://arxiv.org/abs/2604.06831" aria-label="arXiv for PPFT">arXiv</a>
+                <a href="https://underline.io/lecture/149964-towards-privacy-preserving-large-language-model-text-free-inference-through-alignment-and-adaptation" aria-label="Poster presentation for PPFT">Poster presentation</a>
                 <a href="https://doi.org/10.18653/v1/2026.acl-long.1191" aria-label="DOI for PPFT" title="10.18653/v1/2026.acl-long.1191">DOI</a>
               </div>
             </article>
 
-            <article class="publication featured" id="langsae" data-topics="retrieval" aria-labelledby="langsae-title">
+            <article class="publication featured" id="langsae" data-topics="retrieval" data-lead-author aria-labelledby="langsae-title">
               <div class="publication-meta">
                 <span class="tag">ACL 2026 Long Paper</span>
                 <span class="tag emphasis">Oral</span>
@@ -215,7 +235,7 @@
               </div>
             </article>
 
-            <article class="publication" id="code-redteaming" data-topics="privacy evaluation" aria-labelledby="code-redteaming-title">
+            <article class="publication" id="code-redteaming" data-topics="privacy evaluation" data-lead-author aria-labelledby="code-redteaming-title">
               <div class="publication-meta">
                 <span class="tag">Mathematics 2026</span>
                 <span class="tag emphasis">Co-first Author</span>
@@ -237,7 +257,7 @@
               </div>
             </article>
 
-            <article class="publication" id="multimodal-private-inference" data-topics="privacy" aria-labelledby="multimodal-private-inference-title">
+            <article class="publication" id="multimodal-private-inference" data-topics="privacy" data-lead-author aria-labelledby="multimodal-private-inference-title">
               <div class="publication-meta">
                 <span class="tag">HCLT 2026</span>
                 <span class="tag emphasis">First Author</span>
@@ -289,7 +309,7 @@
         <div class="publication-year">
           <h3>2025</h3>
           <div class="publication-list compact-publications">
-            <article class="publication" id="less-is-enough" data-topics="efficiency retrieval" aria-labelledby="less-is-enough-title">
+            <article class="publication" id="less-is-enough" data-topics="efficiency retrieval" data-lead-author aria-labelledby="less-is-enough-title">
               <div class="publication-meta">
                 <span class="tag">HCLT 2025</span>
                 <span class="tag emphasis">First Author</span>
@@ -331,7 +351,7 @@
             </article>
           </div>
         </div>
-        <p class="empty-state" hidden>No publications in this topic.</p>
+        <p class="empty-state" hidden>No publications match these filters.</p>
       </section>
 
       <section class="section" id="preprints" aria-labelledby="preprints-title">
@@ -367,7 +387,7 @@
                 <a href="https://arxiv.org/pdf/2611.04941" aria-label="Residual Attribute Leakage paper (PDF)">Paper (PDF)</a>
               </div>
             </article>
-            <article class="publication" id="learning-to-refer" data-topics="privacy" aria-labelledby="learning-to-refer-title">
+            <article class="publication" id="learning-to-refer" data-topics="privacy" data-lead-author aria-labelledby="learning-to-refer-title">
               <div class="publication-meta">
                 <span class="tag neutral">arXiv preprint</span>
                 <span class="tag emphasis">First Author</span>
@@ -415,7 +435,7 @@
             </article>
           </div>
         </div>
-        <p class="empty-state" hidden>No preprints in this topic.</p>
+        <p class="empty-state" hidden>No preprints match these filters.</p>
       </section>
 
       <section class="section" id="background" aria-labelledby="background-title">
@@ -492,7 +512,7 @@
               <li>
                 <strong>Silver Prize &middot; Python Track</strong>
                 <span>Sejong AI Challenge 2023</span>
-                <span><a href="assets/awards/sejong-ai-challenge-2023-redacted.png" aria-label="Sejong AI Challenge 2023 award certificate, student number redacted">Certificate (redacted)</a></span>
+                <span><a href="assets/awards/sejong-ai-challenge-2023-redacted.png" aria-label="Certificate (redacted) for Sejong AI Challenge 2023">Certificate (redacted)</a></span>
               </li>
               <li><strong>Academic Excellence Scholarship</strong><span>Sejong University &middot; 2023</span></li>
             </ul>
@@ -545,7 +565,7 @@
 
     <footer class="site-footer">
       <span>Jeongho Yoon</span>
-      <span>Last updated November 2026</span>
+      <span>Last updated December 2026</span>
     </footer>
     </div>
   </body>
